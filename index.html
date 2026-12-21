@@ -47,14 +47,10 @@ button{font-family:inherit;color:inherit}
 @keyframes photo{from{opacity:0;transform:translateX(-50%) scale(1.04)}to{opacity:1;transform:translateX(-50%) scale(1)}}
 h1{position:absolute;inset:0;z-index:1;pointer-events:none;font-family:var(--serif);font-weight:400;
   font-size:clamp(70px,15.2vw,270px);line-height:.84;letter-spacing:-.035em;color:var(--ink)}
-h1 .a,h1 .b{position:absolute;display:block;overflow:hidden;padding:.08em .04em .12em}
+h1 .a,h1 .b{position:absolute;display:block;padding:.08em .04em .12em}
 h1 .a{left:4.5vw;top:calc(9svh - .08em)}
 h1 .b{right:4.5vw;top:calc(9svh + .86em)}
-h1 span span{display:block;transform:translateY(110%);animation:rise 1.4s var(--ease) forwards}
-h1 .a span{animation-delay:.5s}
-h1 .b span{animation-delay:.68s}
-h1 .a.done,h1 .b.done{overflow:visible}
-@keyframes rise{to{transform:none}}
+h1 span span{display:block}
 @keyframes fade{to{opacity:1}}
 
 /* journey */
@@ -127,7 +123,7 @@ footer{background:#266670;color:rgba(255,255,255,.72);display:flex;justify-conte
   .info h2{font-size:34px}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}
-  h1 span span{transform:none}.ph{opacity:1}.reveal{opacity:1;transform:none}}
+  .ph{opacity:1}.reveal{opacity:1;transform:none}}
 .pill{display:none}
 </style>
 </head>
@@ -370,7 +366,6 @@ footer{background:#266670;color:rgba(255,255,255,.72);display:flex;justify-conte
   lb.addEventListener('click',function(){ lang=lang==='en'?'pt':'en'; applyLang(); });
 
   window.addEventListener('resize',render);
-  document.querySelectorAll('h1 .a,h1 .b').forEach(function(n){ n.addEventListener('animationend',function(){ n.classList.add('done'); }); });
   build(); render();
   document.fonts&&document.fonts.ready.then(render);
 })();
