@@ -117,10 +117,8 @@ h1 .a.done,h1 .b.done{overflow:visible}
 footer{background:#266670;color:rgba(255,255,255,.72);display:flex;justify-content:space-between;padding:26px 30px;font-size:13px}
 
 @media(max-width:700px){
-  .hero{height:200svh;min-height:0;overflow:visible}
-  .hero-in{position:sticky;top:0;bottom:auto;height:100svh;overflow:hidden}
-  .ph{animation:none;opacity:clamp(0,calc(var(--p,1)*4),1);transform:translateX(-50%) translateY(calc((1 - var(--pe,1))*78svh))}
-    .ph{width:144vw;bottom:-7svh}
+  .hero{height:calc(10svh + 212vw);min-height:100svh}
+  .ph{width:144vw;bottom:-7svh}
   h1{font-size:25.5vw;line-height:.84;display:flex;flex-direction:column;align-items:flex-start;padding:12svh 5vw 0}
   h1 .a,h1 .b{position:relative;left:auto;right:auto;top:auto}
   h1 .a{white-space:normal}
@@ -128,7 +126,6 @@ footer{background:#266670;color:rgba(255,255,255,.72);display:flex;justify-conte
   .pill a,.pill button{padding:8px 13px;font-size:11px}
   .info h2{font-size:34px}
 }
-@media(max-width:700px) and (prefers-reduced-motion:reduce){.ph{opacity:1;transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}
   h1 span span{transform:none}.ph{opacity:1}.reveal{opacity:1;transform:none}}
 .pill{display:none}
