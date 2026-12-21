@@ -53,6 +53,7 @@ h1 .b{right:4.5vw;top:calc(9svh + .86em)}
 h1 span span{display:block;transform:translateY(110%);animation:rise 1.4s var(--ease) forwards}
 h1 .a span{animation-delay:.5s}
 h1 .b span{animation-delay:.68s}
+h1 .a.done,h1 .b.done{overflow:visible}
 @keyframes rise{to{transform:none}}
 @keyframes fade{to{opacity:1}}
 
@@ -371,6 +372,7 @@ footer{background:#266670;color:rgba(255,255,255,.72);display:flex;justify-conte
   lb.addEventListener('click',function(){ lang=lang==='en'?'pt':'en'; applyLang(); });
 
   window.addEventListener('resize',render);
+  document.querySelectorAll('h1 .a,h1 .b').forEach(function(n){ n.addEventListener('animationend',function(){ n.classList.add('done'); }); });
   build(); render();
   document.fonts&&document.fonts.ready.then(render);
 })();
